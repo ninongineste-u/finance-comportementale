@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fiche Thème 1 – Théories du choix et de la décision</title>
+<style>
+  :root {
+    --bleu: #1e3a5f;
+    --bleu-clair: #eaf2fa;
+    --gris: #55606b;
+    --jaune: #fff8dc;
+    --bord: #d8dee6;
+    --rouge: #b03a2e;
+    --vert: #1e7d43;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 10.5pt; }
+  body {
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    color: #1f2733;
+    background: #e8edf3;
+    margin: 0;
+    line-height: 1.38;
+  }
+  /* ---------- Pages A4 ---------- */
+  .page {
+    width: 21cm;
+    min-height: 29.7cm;
+    margin: 0 auto 18px;
+    background: #fff;
+    padding: 1.1cm 1.0cm 1.4cm;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .page-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--bord);
+    display: flex;
+    justify-content: space-between;
+    color: #9aa5b1;
+    font-size: 8pt;
+  }
+  .page-footer .num {
+    background: var(--bleu);
+    color: #fff;
+    border-radius: 10px;
+    padding: 1px 9px;
+    font-weight: bold;
+  }
+  /* ---------- En-tête page 1 ---------- */
+  header.masthead {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 60%, #3b6ea5 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 14px 18px 12px;
+    margin-bottom: 14px;
+  }
+  header.masthead h1 { font-size: 19pt; color: #fff; margin: 0 0 2px; }
+  header .sous-titre { color: #cfe0f0; font-size: 9.5pt; }
+  .notations {
+    background: rgba(255,255,255,.14);
+    border-left: 3px solid #ffd166;
+    padding: 6px 10px;
+    font-size: 8.8pt;
+    color: #eef4fa;
+    margin-top: 9px;
+    border-radius: 0 4px 4px 0;
+  }
+  .notations .libelle { color: #ffd166; }
+  /* ---------- Bande de titre des pages 2+ ---------- */
+  .page-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2.5px solid var(--bleu);
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+  }
+  .page-head .theme { font-weight: bold; color: var(--bleu); font-size: 11pt; }
+  .page-head .progress { color: var(--gris); font-size: 8.5pt; }
+  /* ---------- Sections ---------- */
+  .colonne {
+    column-count: 2;
+    column-gap: 20px;
+  }
+  .colonne section, section { break-inside: avoid; }
+  .colonne section { margin-bottom: 12px; }
+  section {
+    background: #fbfcfe;
+    border: 1px solid var(--bord);
+    border-top: 4px solid var(--accent, var(--bleu));
+    border-radius: 6px;
+    padding: 10px 12px 8px;
+    margin-bottom: 12px;
+  }
+  section:nth-of-type(1) { --accent: #2e6da4; }
+  section:nth-of-type(2) { --accent: #7d3c98; }
+  section:nth-of-type(3) { --accent: #1e7d43; }
+  section:nth-of-type(4) { --accent: #c0392b; }
+  section:nth-of-type(5) { --accent: #d68910; }
+  section:nth-of-type(6) { --accent: #16a085; }
+  section:nth-of-type(7) { --accent: #34495e; }
+  h2 {
+    font-size: 12pt;
+    color: var(--accent, var(--bleu));
+    margin: 0 0 7px;
+    padding-bottom: 3px;
+    border-bottom: 2px solid var(--accent, var(--bleu));
+  }
+  h3 { font-size: 10.5pt; color: var(--accent, #2c5282); margin: 9px 0 3px; }
+  p, ul, ol { margin: 0 0 6px; }
+  ul { padding-left: 16px; }
+  li { margin-bottom: 2px; }
+  .libelle { font-weight: bold; color: var(--accent, #1f2733); }
+  .concept { margin-bottom: 7px; }
+  .concept > .libelle::after { content: " — "; font-weight: normal; color: var(--gris); }
+  /* ---------- Formules ---------- */
+  .formule {
+    font-family: Cambria, "Times New Roman", serif;
+    font-style: italic;
+    background: var(--bleu-clair);
+    border: 1px solid #b9d2ea;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin: 4px 0 7px;
+    font-size: 10pt;
+    text-align: center;
+    color: #17456e;
+  }
+  .formule .r { font-style: normal; }
+  /* ---------- Encadrés ---------- */
+  .partiel {
+    background: var(--jaune);
+    border: 1px solid #e3c96b;
+    border-left: 4px solid #d4a017;
+    border-radius: 4px;
+    padding: 6px 9px;
+    margin: 6px 0;
+    font-size: 9.5pt;
+  }
+  .partiel .titre { font-weight: bold; color: #8a6d1a; display: block; margin-bottom: 2px; }
+  .attention { color: var(--rouge); font-weight: bold; }
+  .exemple {
+    border-left: 3px solid var(--accent, #7ba7cc);
+    background: #f6f9fc;
+    padding: 3px 0 3px 9px;
+    margin: 4px 0 8px;
+    color: #34495e;
+    border-radius: 0 4px 4px 0;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 4px 0 8px; }
+  th { background: var(--accent, var(--bleu)); color: #fff; padding: 3px 6px; text-align: left; font-weight: 600; }
+  td { border-bottom: 1px solid var(--bord); padding: 3px 6px; }
+  tr:nth-child(even) td { background: #f0f5fa; }
+  .synthese td:first-child { font-weight: 600; }
+  /* ---------- À retenir ---------- */
+  .retenir {
+    background: linear-gradient(135deg, #eaf2fa 0%, #f4ede2 100%);
+    border: 1.5px solid #d4a017;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 0 0 12px;
+  }
+  .retenir h2 { color: #8a6d1a; border-color: #d4a017; margin-bottom: 5px; }
+  .retenir ol { padding-left: 18px; margin: 0; }
+  .retenir li { margin-bottom: 3px; }
+  .qcm .rep { color: var(--vert); font-weight: bold; }
+  .qcm .exp { color: var(--gris); font-style: italic; }
+  /* ---------- Impression ---------- */
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .page {
+      width: auto;
+      min-height: auto;
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+    section, .concept, .formule, table, .retenir, .partiel { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 ============================ -->
+<div class="page">
+  <header class="masthead">
+    <h1>Finance et économie comportementale</h1>
+    <div class="sous-titre">Thème 1 · Théories du choix et de la décision · L3 Gestion-finance, Paris 1 · Diapos Lenfant + QCM partiels 2024-2026</div>
+    <div class="notations"><span class="libelle">Notations.</span> ≳ préférence faible · ≻ préférence stricte · ∼ indifférence · L = (x₁, p₁ ; … ; x_N, p_N) loterie · u utilité vNM (conséquences) · U(L) utilité espérée (loteries) · W̃ loterie de richesse · EC équivalent certain · π prime de risque · A(W) aversion absolue · R(W) aversion relative · μ, σ espérance et écart-type du rendement · ρ corrélation</div>
+  </header>
+
+  <div class="colonne">
+    <section>
+      <h2>1. Choix dans le certain</h2>
+      <p class="concept"><span class="libelle">Principe</span>pas d'utilité mesurable, seulement des préférences cohérentes (Pareto, Fisher).</p>
+      <p class="concept"><span class="libelle">Axiomes H1–H4</span>H1 complétude : A ≳ B ou B ≳ A · H2 réflexivité : A ≳ A · H3 transitivité : A ≳ B, B ≳ C ⇒ A ≳ C · H4 continuité : si A ≻ B, tout ce qui est assez proche de A reste ≻ B.</p>
+      <p class="concept"><span class="libelle">Théorème de Debreu (1954)</span>H1–H4 ⟺ il existe U continue telle que :</p>
+      <div class="formule">A ≳ B &nbsp;⟺&nbsp; U(A) ≥ U(B)</div>
+      <p class="concept"><span class="libelle">Utilité ordinale</span>toute transformation croissante donne le même classement (U = x₁x₂, ln U, U²…). Donc dans le certain, <b>les écarts d'utilité n'ont pas de sens</b> et l'utilité marginale décroissante n'est pas une propriété des préférences (u = √w concave, u⁴ = w² convexe, mêmes choix).</p>
+      <p class="concept"><span class="libelle">Contre-exemple clé</span>ordre lexicographique : complet, transitif, <b>pas continu</b>, aucune fonction d'utilité ne le représente.</p>
+      <p class="concept"><span class="libelle">Premières critiques</span>seuils de perception (Georgescu-Roegen, Luce) → intransitivité · choix multicritères (May, 1954) → cycles. Lectures <b>normative</b> (ce qu'il faut faire) vs <b>descriptive</b> (ce que les gens font) : tension centrale de la finance comportementale.</p>
+    </section>
+
+    <section>
+      <h2>2. Utilité espérée</h2>
+      <h3>2.1 Bernoulli et Saint-Pétersbourg</h3>
+      <p class="concept"><span class="libelle">Espérance de gain</span>E(L) = Σ pᵢxᵢ. Insuffisant : (100 €, ½ ; 0 €, ½) → 50 €, mais la plupart préfèrent 50 € (voire 40 €) certains. Le critère ignore l'attitude face au risque.</p>
+      <p class="concept"><span class="libelle">Paradoxe (1738)</span>face au k-ième lancer → gain 2^(k−1), probabilité 1/2^k :</p>
+      <div class="formule">E(J) = Σ ½ = +∞ &nbsp;mais personne ne paie plus de quelques euros</div>
+      <p class="concept"><span class="libelle">Solution</span>évaluer l'utilité des gains, pas les gains : utilité marginale décroissante, u(x) = ln x → E[u(J)] = ln 2 &lt; ∞, EC = 2 €.</p>
+      <h3>2.2 Axiomatique de von Neumann-Morgenstern (1944)</h3>
+      <p class="concept"><span class="libelle">Renversement</span>Bernoulli postule u ; vNM posent des <b>axiomes sur les préférences entre loteries</b> et dérivent la forme utilité espérée.</p>
+      <p class="concept"><span class="libelle">Axiomes</span>A1–A2 préordre complet sur les loteries · A3 continuité : L₁ ≻ L₂ ≻ L₃ ⇒ ∃α : αL₁ + (1−α)L₃ ∼ L₂ · A4 <b>indépendance</b> : la partie commune ne compte pas · réduction des loteries composées (probabilités finales seulement).</p>
+      <div class="exemple">Réduction : (100, 0,5×0,5 + 0,5×0,2 ; 50, 0,5×0,8 ; 0, 0,5×0,5) = (100, 0,35 ; 50, 0,40 ; 0, 0,25).</div>
+      <p class="concept"><span class="libelle">Plausibilité de l'indépendance</span>(Samuelson, 1952) : dans une loterie, les conséquences sont mutuellement exclusives → pas de complémentarité (contrairement au café et au sucre).</p>
+      <div class="formule"><span class="r">Théorème :</span> L ≳ L′ ⟺ Σ pᵢ u(xᵢ) ≥ Σ pᵢ′ u(xᵢ′)</div>
+      <div class="partiel"><span class="titre">⚠ Points qui tombent en partiel</span>
+      Utilité <b>cardinale</b> : ũ = a·u + b (a &gt; 0) — origine et unité arbitraires, mais écarts et courbure significatifs. <span class="attention">Les axiomes n'impliquent PAS la concavité de u</span> (piège QCM).</div>
+      <p class="concept"><span class="libelle">Mesure de u</span>équivalent probabiliste : u(0) = 0, u(1000) = 1 ; x certain ∼ (1000, pₓ ; 0, 1−pₓ) → <b>u(x) = pₓ</b>. Ex. : 400 € ∼ (1000, 0,5 ; 0, 0,5) → u(400) = 0,5 &gt; 0,4 → u concave dans cette zone.</p>
+      <h3>2.3 Savage (1954)</h3>
+      <p class="concept"><span class="libelle">Probabilités subjectives</span>quand les probabilités ne sont pas données, on les déduit des choix, avec u : U(f) = Σ q(Eᵢ)·u(f(Eᵢ)).</p>
+      <p class="concept"><span class="libelle">Chose sûre</span>(= indépendance) si f ≻ g quand E arrive ET quand il n'arrive pas, alors f ≻ g sans savoir si E se produira (homme d'affaires).</p>
+      <h3>2.4 Règle de Bayes</h3>
+      <div class="formule">P(Hᵢ | S) = P(S | Hᵢ)·P(Hᵢ) / P(S)</div>
+      <p>Erreur type : confondre P(S|H) et P(H|S) = <b>négliger le taux de base</b> (représentativité).</p>
+      <div class="exemple"><b>Taxi.</b> 85 % verts, 15 % bleus, témoin fiable à 80 % qui dit « bleu » → (0,80×0,15)/(0,80×0,15 + 0,20×0,85) ≈ <b>41 %</b> (pas 80 %).</div>
+      <div class="exemple"><b>Gérant.</b> 20 % talentueux ; bat l'indice 0,6 vs 0,4. Après 2 succès : (0,36×0,20)/(0,36×0,20 + 0,16×0,80) = <b>36 %</b>.</div>
+      <p class="concept"><span class="libelle">Astuce</span>fréquences naturelles : 1000 entreprises, 30 % solides, bonne surprise 8/10 vs 3/10 → 240/450 ≈ 53 %.</p>
+      <p class="concept"><span class="libelle">En finance</span>révision trop lente = conservatisme (sous-réaction) · trop forte = représentativité (surréaction).</p>
+    </section>
+  </div>
+
+  <div class="page-footer"><span>Thème 1 · Théories du choix et de la décision</span><span class="num">Page 1 / 4</span></div>
+</div>
+
+<!-- ============================ PAGE 2 ============================ -->
+<div class="page">
+  <div class="page-head">
+    <span class="theme">Thème 1 · Aversion au risque et critique d'Allais</span>
+    <span class="progress">Pages 1-2 : le modèle standard · Pages 3-4 : portefeuille, synthèse, QCM</span>
+  </div>
+
+  <div class="colonne">
+    <section>
+      <h2>3. Aversion au risque</h2>
+      <p class="concept"><span class="libelle">3 définitions équivalentes</span>① refuse tout pari équitable · ② préfère l'espérance : u(E(W̃)) ≥ E[u(W̃)] (Jensen) · ③ u concave.</p>
+      <table>
+        <tr><th>Attitude</th><th>u</th><th>π</th></tr>
+        <tr><td>Aversion au risque</td><td>concave</td><td>&gt; 0</td></tr>
+        <tr><td>Neutralité</td><td>linéaire</td><td>= 0</td></tr>
+        <tr><td>Goût pour le risque</td><td>convexe</td><td>&lt; 0</td></tr>
+      </table>
+      <p class="concept"><span class="libelle">Friedman-Savage (1948)</span>u tantôt concave tantôt convexe → expliquer qu'on s'assure ET achète des billets de loterie.</p>
+      <div class="formule">u(EC) = E[u(W̃)] &nbsp;&nbsp;·&nbsp;&nbsp; π = E(W̃) − EC &nbsp;&nbsp;·&nbsp;&nbsp; π ≈ (σ²/2)·A(W), &nbsp;A(W) = −u″/u′</div>
+      <div class="exemple"><b>Exemple type (à refaire).</b> W̃ = 36 ou 100, u = √W : E(W̃) = 68 · E[u] = 8 · EC = 64 · π = 4. <b>Assurance</b> : richesse 100, sinistre 36 (p = ½) → EC = 64, prêt à payer 36 pour une perte espérée de 32 (écart = marge de l'assureur).</div>
+      <p class="concept"><span class="libelle">Arrow-Pratt</span>prime proportionnelle à la variance pour un petit risque · A(W) invariante par transformation affine → caractéristique des préférences. Aversion relative : R(W) = W·A(W).</p>
+      <table>
+        <tr><th>u(W)</th><th>A(W)</th><th>R(W)</th><th>Propriété</th></tr>
+        <tr><td>−e^(−aW)</td><td>a</td><td>aW</td><td>CARA</td></tr>
+        <tr><td>ln W</td><td>1/W</td><td>1</td><td>CRRA (γ = 1)</td></tr>
+        <tr><td>W^(1−γ)/(1−γ)</td><td>γ/W</td><td>γ</td><td>CRRA</td></tr>
+        <tr><td>√W</td><td>1/(2W)</td><td>1/2</td><td>CRRA (γ = 1/2)</td></tr>
+        <tr><td>W − bW²</td><td>2b/(1−2bW)</td><td>croissante</td><td>IARA</td></tr>
+      </table>
+      <p><b>DARA</b> (réaliste) : plus riche → plus d'euros risqués · <b>IARA</b> (quadratique) : contre-intuitif → contre moyenne-variance · <b>CRRA</b> : part investie indépendante de la richesse.</p>
+    </section>
+
+    <section>
+      <h2>4. Allais et limites de l'UE</h2>
+      <h3>4.1 Paradoxe d'Allais (1953)</h3>
+      <p><b>Choix 1</b> : 500 000 certains vs (2,5M, 0,10 ; 500k, 0,89 ; 0, 0,01) → majorité : certitude.<br>
+      <b>Choix 2</b> : (500k, 0,11 ; 0, 0,89) vs (2,5M, 0,10 ; 0, 0,90) → majorité : gros lot. (Savage lui-même fait ces deux choix.)</p>
+      <div class="partiel"><span class="titre">⚠ Démonstration (à savoir refaire)</span>
+      L₁ ≻ L′₁ ⟺ 0,11u₀,₅ &gt; 0,10u₂,₅ + 0,01u₀ &nbsp;·&nbsp; L′₂ ≻ L₂ ⟺ 0,10u₂,₅ + 0,01u₀ &gt; 0,11u₀,₅ → contradiction <b>quelle que soit u</b> : pas un problème d'aversion au risque, mais violation de l'<b>axiome d'indépendance</b> (conséquence commune, p = 0,89).</div>
+      <h3>4.2 Effet de certitude (Kahneman-Tversky, 1979)</h3>
+      <p>Pb 3 : A (4000, 0,80) vs B (3000 certain) → 80 % : B · Pb 4 : C (4000, 0,20) vs D (3000, 0,25) → 65 % : C. Or C = ¼A + ¾·0 et D = ¼B + ¾·0 → l'indépendance impose B ≻ A ⟺ D ≻ C.</p>
+      <p><b>Interprétation</b> : diviser les probabilités par 4 n'a pas le même effet depuis la certitude (1 → 0,25) que depuis 0,8 → 0,2. Les individus <b>surpondèrent la certitude</b> → future fonction de pondération.</p>
+      <h3>4.3 Thèse d'Allais</h3>
+      <p>Préférer la certitude n'est <b>pas irrationnel</b> ; l'école « américaine » confond <b>cohérence et utilité espérée</b>. Débat normatif (Savage) vs descriptif (Allais) ouvert. Suites : utilités non espérées (Machina 1982, rang — Quiggin 1982), théorie des perspectives (1979).</p>
+      <h3>4.4 Deux autres limites</h3>
+      <p class="concept"><span class="libelle">Ellsberg (1961)</span>aversion à l'ambiguïté : 30 rouges + 60 noires/jaunes inconnues → on préfère « rouge » à « noire » ET « rouge ou jaune » à « noire ou jaune » : aucune probabilité subjective ne le rend cohérent → violation de la chose sûre. Piste du <b>biais domestique</b>.</p>
+      <p class="concept"><span class="libelle">Rabin (2000)</span>calibrage : refuser toujours 50/50 « −100/+110 » devrait, en UE, impliquer refuser « −1000 / n'importe quelle somme » → absurde. Les <b>petits</b> risques s'expliquent par l'aversion aux pertes, pas la concavité de u.</p>
+    </section>
+  </div>
+
+  <div class="page-footer"><span>Thème 1 · Aversion au risque et Allais</span><span class="num">Page 2 / 4</span></div>
+</div>
+
+<!-- ============================ PAGE 3 ============================ -->
+<div class="page">
+  <div class="page-head">
+    <span class="theme">Thème 1 · Choix de portefeuille et critiques</span>
+    <span class="progress">Markowitz → Tobin → MEDAF, puis les limites du couple rendement–risque</span>
+  </div>
+
+  <div class="colonne">
+    <section>
+      <h2>5. Choix de portefeuille</h2>
+      <p class="concept"><span class="libelle">Markowitz (1952)</span>chaque actif résumé par (μ, σ). <b>Exemple clé</b> : glaces (+30 %/−10 %) et parapluies (−10 %/+30 %), 50/50 → +10 % toujours : μ = 10 %, σ = 0 %. Deux actifs risqués → portefeuille sans risque, même rendement.</p>
+      <div class="formule">V(μ, σ) = μ − (A/2)·σ² <span class="r">(critère moyenne-variance)</span></div>
+      <p class="attention">Exact seulement si utilité quadratique OU rendements normaux.</p>
+      <div class="formule">σ²_P = w²σ₁² + (1−w)²σ₂² + 2w(1−w)ρσ₁σ₂</div>
+      <p class="concept"><span class="libelle">Corrélation</span>le rendement est une moyenne des rendements, <b>le risque n'est pas une moyenne des risques</b>. Deux actifs σ = 20 %, 50/50 : ρ = +1 → 20 % · 0 → 14,1 % · −1 → 0 %. ρ &lt; 1 : moins risqué sans sacrifier de rendement.</p>
+      <p class="concept"><span class="libelle">Spécifique vs systématique</span>σ_P = σ√(ρ + (1−ρ)/n) : le risque spécifique disparaît vite (10-20 titres) ; le risque de marché <b>ne se diversifie jamais</b> → seul rémunéré à l'équilibre (MEDAF).</p>
+      <p class="concept"><span class="libelle">Frontière efficiente</span>MV = portefeuille de variance minimale, moins risqué que l'actif le moins risqué · au-dessus de MV : portefeuilles efficaces · plus A est grand, plus on est près de MV.</p>
+      <p class="concept"><span class="libelle">Tobin (1958)</span>droite tangente à la frontière au point T ; pente = <b>ratio de Sharpe</b> (μ_T − r_f)/σ_T. <b>Séparation</b> : tous détiennent le même T, seule la part sans risque diffère (prudent : 70 % ; audacieux : emprunte pour &gt; 100 % de T). Composition (quel T ?) séparée de l'allocation (combien de risque ?).</p>
+      <p class="concept"><span class="libelle">Vers le MEDAF</span>si tous détiennent T → T = portefeuille de marché (Sharpe 1964, Lintner 1965). « Détenez le marché » suppose l'efficience des prix ; tester l'efficience exige le MEDAF (<b>hypothèse jointe</b>, Fama 1970).</p>
+    </section>
+
+    <section>
+      <h2>6. Critiques du couple rendement–risque</h2>
+      <p class="concept"><span class="libelle">Validité restreinte</span>quadratique : saturation (W &gt; 1/2b) + IARA absurde · normales : en réalité queues épaisses (Mandelbrot, Fama) et asymétries → la variance ne résume plus le risque.</p>
+      <p class="concept"><span class="libelle">Asymétrie ignorée</span>« billet de loterie » (P, asymétrie +) vs « vendeur d'assurance » (N, asymétrie −), même μ et σ → moyenne-variance indifférent, la plupart préfèrent P. UE : prudence u‴ &gt; 0. Comportemental : surpondération des gros gains rares → titres loterie surévalués (Barberis-Huang 2008 ; Kumar 2009).</p>
+      <p class="concept"><span class="libelle">Refus de cadeaux</span>billet gratuit (+100, p = 0,01) domine « ne rien faire » au sens de la <b>dominance stochastique d'ordre 1</b>, pourtant V(B) = 1 − (A/2)×99 &lt; 0 dès que A &gt; 0,02. La variance mesure la <b>dispersion</b>, pas le <b>danger</b>.</p>
+      <p class="concept"><span class="libelle">Perception du risque</span>safety first (Roy 1952), semi-variance (Markowitz 1959), VaR, drawdown · point de référence, aversion aux pertes (perte ≈ 2× un gain), comptes mentaux (Shefrin-Statman 2000), cadrage / aversion myope (Benartzi-Thaler 1995).</p>
+      <p class="concept"><span class="libelle">Écarts observés</span>sous-diversification (Goetzmann-Kumar), biais domestique (French-Poterba), 1/n (Benartzi-Thaler) · mais l'optimisation moyenne-variance concentre sur les erreurs d'estimation ; 1/n fait souvent aussi bien (DeMiguel et al. 2009).</p>
+    </section>
+  </div>
+
+  <div class="page-footer"><span>Thème 1 · Portefeuille et critiques</span><span class="num">Page 3 / 4</span></div>
+</div>
+
+<!-- ============================ PAGE 4 ============================ -->
+<div class="page">
+  <div class="page-head">
+    <span class="theme">Thème 1 · Synthèse, à retenir et entraînement</span>
+    <span class="progress">À relire la veille du partiel</span>
+  </div>
+
+  <div class="retenir">
+    <h2>🎯 À retenir pour le partiel</h2>
+    <ol>
+      <li><b>Ordinal vs cardinal</b> : certain → transformation croissante libre, écarts sans sens · UE → ũ = a·u + b, courbure significative.</li>
+      <li><b>Axiomes vNM</b> : préordre, continuité, <b>indépendance</b> (« la partie commune ne compte pas »), réduction. L'indépendance est celui qu'Allais attaque. Les axiomes <b>n'impliquent pas</b> la concavité de u (piège QCM).</li>
+      <li><b>Allais</b> : démontrer la contradiction des deux inégalités + effet de certitude (B puis C, problèmes 3-4).</li>
+      <li><b>EC et π</b> : u(EC) = E[u(W̃)], π = E(W̃) − EC, π ≈ (σ²/2)A(W). Ex. : √W → EC = 64, π = 4 · ln W (150/60) → EC ≈ 94,87, π ≈ 10,13, placement <b>refusé</b> malgré +5 d'espérance.</li>
+      <li><b>CARA / CRRA / IARA</b> : reconnaître la fonction et sa propriété ; DARA réaliste, IARA (quadratique) contre moyenne-variance.</li>
+      <li><b>Bayes et taux de base</b> : taxi ≈ 41 %, gérant 36 % après 2 succès · fréquences naturelles = astuce de calcul.</li>
+      <li><b>Ellsberg</b> = ambiguïté, chose sûre · <b>Rabin</b> = petits risques ≠ concavité.</li>
+      <li><b>Diversification</b> : σ²_P dépend de ρ ; spécifique diversifiable, marché non (→ MEDAF).</li>
+      <li><b>Moyenne-variance</b> : exact seulement si quadratique ou normale ; ignore l'asymétrie ; peut refuser un cadeau (dominance d'ordre 1).</li>
+      <li><b>Tobin</b> : tous détiennent T ; « détenez le marché » suppose l'efficience (hypothèse jointe, Fama).</li>
+    </ol>
+  </div>
+
+  <div class="colonne">
+    <section class="synthese-bloc">
+      <h2>7. Synthèse</h2>
+      <table class="synthese">
+        <tr><th>Brique</th><th>Hypothèse clé</th><th>Critique</th></tr>
+        <tr><td>Préférences (certain)</td><td>Préordre + continuité</td><td>Seuils, cycles (May)</td></tr>
+        <tr><td>UE (vNM)</td><td>Indépendance</td><td>Allais, certitude</td></tr>
+        <tr><td>Probabilités (Savage)</td><td>Chose sûre + Bayes</td><td>Ellsberg, taux de base</td></tr>
+        <tr><td>Aversion au risque</td><td>Concavité de u</td><td>Rabin, aversion aux pertes</td></tr>
+        <tr><td>Portefeuille</td><td>Moyenne-variance</td><td>Asymétrie, cadeaux, baisse</td></tr>
+      </table>
+      <p><b>Transition.</b> Si les investisseurs maximisent μ − (A/2)σ² et révisent selon Bayes → prix efficients + MEDAF. Le thème 2 teste ces deux propositions.</p>
+    </section>
+
+    <section class="qcm">
+      <h2>❓ QCM d'entraînement</h2>
+      <ol>
+        <li>L'utilité vNM est définie à une transformation affine près → <span class="rep">Vrai</span> <span class="exp">(ũ = a·u + b, a &gt; 0)</span></li>
+        <li>Les axiomes de vNM impliquent que u est concave → <span class="rep">Faux</span> <span class="exp">(la concavité traduit l'aversion au risque, pas les axiomes)</span></li>
+        <li>Le paradoxe d'Allais résulte d'un problème d'aversion au risque → <span class="rep">Faux</span> <span class="exp">(violation de l'indépendance, incompatible avec toute u)</span></li>
+        <li>Indifférent entre 400 € et (1000, 0,5 ; 0, 0,5) → u concave dans cette zone → <span class="rep">Vrai</span> <span class="exp">(u(400) = 0,5 &gt; 0,4)</span></li>
+        <li>Témoin fiable à 80 % qui dit « bleu » → P(bleu) = 80 % → <span class="rep">Faux</span> <span class="exp">(≈ 41 %, taux de base)</span></li>
+        <li>Avec ρ = −1, deux actifs de même risque → portefeuille sans risque → <span class="rep">Vrai</span></li>
+        <li>Le critère moyenne-variance peut rejeter un actif dominant stochastiquement un autre → <span class="rep">Vrai</span> <span class="exp">(billet gratuit)</span></li>
+        <li>Le risque spécifique se diversifie, le risque de marché non → <span class="rep">Vrai</span> <span class="exp">(seul le systématique est rémunéré à l'équilibre)</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>📝 Exercices du cours (corrigés en annexe des diapos)</h2>
+      <p><b>1. Prime de risque.</b> u = ln W, richesse 100, placement → 150 ou 60 (½, ½) : E(W̃) = 105 · E[u] = ln √9000 → EC ≈ 94,87 · π ≈ 10,13 · EC &lt; 100 → <b>refus</b> (le gain espéré +5 ne couvre pas la prime exigée ≈ 10 ; Arrow-Pratt : π ≈ ½ × 2025/105 ≈ 9,6).</p>
+      <p><b>2. Effet de certitude.</b> u(0) = 0 ; B ≻ A : u₃ &gt; 0,80u₄ · C ≻ D : 0,20u₄ &gt; 0,25u₃ ⟺ u₃ &gt; 0,80u₄ → <b>contradiction</b>, quelle que soit u.</p>
+      <p><b>3. Bayes.</b> 20 % talentueux, 0,6² vs 0,4² de battre l'indice 2 ans → P(T) = 0,072/0,200 = <b>36 %</b> · après 1 succès ≈ 27 % · négliger le taux de base = représentativité.</p>
+    </section>
+  </div>
+
+  <div class="page-footer"><span>Thème 1 · Synthèse et entraînement</span><span class="num">Page 4 / 4</span></div>
+</div>
+
+</body>
+</html>
